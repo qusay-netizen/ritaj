@@ -358,6 +358,27 @@
             color: #c8c1e0;
         }
 
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 14px;
+        }
+
+        .video-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(245, 208, 122, 0.22);
+            border-radius: 20px;
+            padding: 16px;
+        }
+
+        .video-label {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
         .gift-video {
             width: 100%;
             max-width: 520px;
@@ -565,19 +586,32 @@
         </section>
 
         <section class="glass-section">
-            <h2 class="section-title">مقطع خاص لـ ريتاج 🎬</h2>
+            <h2 class="section-title">مقاطع خاصة لـ ريتاج 🎬</h2>
             <p style="color:#d0cbe5; font-size:14px; margin-bottom:14px;">اضغطي للتشغيل عندما تكونين مستعدة</p>
-            <video id="gift-video" class="gift-video" controls playsinline preload="metadata">
-                <source src="gift.mp4" type="video/mp4">
-                متصفحك لا يدعم تشغيل الفيديو.
-            </video>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-label">المقطع الأول ✨</div>
+                    <video class="gift-video" controls playsinline preload="metadata">
+                        <source src="gift.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+                <div class="video-card">
+                    <div class="video-label">المقطع الثاني 🤍</div>
+                    <video class="gift-video" controls playsinline preload="metadata">
+                        <source src="gift2.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+            </div>
         </section>
 
         <section class="glass-section">
             <h2 class="section-title">كبسولة أمنيتك لعام 2027 ⏳</h2>
             <p style="color:#d0cbe5; font-size:14px;">اكتبي حلماً أو أمنية تتمنين تحقيقها هذا العام، وستبقى محفوظة هنا لكِ:</p>
             <textarea id="wish-input" class="wish-input" placeholder="أمنيتي في 2027 هي..."></textarea>
-            <button type="button" class="btn-gold" onclick="saveWish()">احفظي أمنيتك</button>
+            <button type="button" class="btn-gold" onclick="saveWish()">احفظي امنيتك
+            </button>
             <div class="saved-wish-box" id="saved-wish-box"></div>
         </section>
 
@@ -807,12 +841,15 @@
             melodyState.timers.push(setTimeout(stopMelody, totalMs));
         }
 
-        const giftVideo = document.getElementById('gift-video');
-        if (giftVideo) {
-            giftVideo.addEventListener('play', () => {
+        const giftVideos = Array.from(document.querySelectorAll('.gift-video'));
+        giftVideos.forEach(vid => {
+            vid.addEventListener('play', () => {
                 stopMelody();
+                giftVideos.forEach(other => {
+                    if (other !== vid && !other.paused) other.pause();
+                });
             });
-        }
+        });
     </script>
 </body>
 </html>
